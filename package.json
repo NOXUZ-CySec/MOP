@@ -1,6 +1,6 @@
 {
   "name": "mop-desktop",
-  "version": "2.3.0-preview.110.15",
+  "version": "3.0.0",
   "private": true,
   "description": "MOP — desenvolvido por NOXUZ. Livro de turno e gestão de pendências.",
   "author": "NOXUZ",
@@ -21,7 +21,8 @@
     "build:ui": "npm --prefix ui-next run build",
     "build:catalog": "npm --prefix ui-next run build-storybook",
     "dist:preview": "node scripts/build-preview.cjs",
-    "test:foundation": "node --test test/store.test.cjs test/sync.test.cjs test/sync-engine.test.cjs test/access.test.cjs test/session-identity.test.cjs test/permissions.test.cjs test/backup1098.test.cjs test/backup1098-ipc.test.cjs test/reads1098.test.cjs"
+    "test:foundation": "node --test test/store.test.cjs test/sync.test.cjs test/sync-engine.test.cjs test/access.test.cjs test/session-identity.test.cjs test/permissions.test.cjs test/backup1098.test.cjs test/backup1098-ipc.test.cjs test/reads1098.test.cjs",
+    "dist:release": "node scripts/build-preview.cjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.8",

@@ -42,7 +42,7 @@ async function fixture(options={}){
     if(action==="receive"){q.calls.receive++;q.inputs.push(structuredClone(input));if(q.failReceive)throw Error("Falha simulada ao registrar recebimento.");const value={accepted:q.receiveAccepted,deliveryId:q.snapshot.deliveryId||511,bootstrap:!q.snapshot.deliveryId,acceptedAt:"2026-11-25T15:00:01.000Z",syncState:q.snapshot.centralVerified===false?"offline":"online"};return q.holdReceive?new Promise(resolve=>q.pendingReceipts.push({resolve,value,done:false})):value}
     q.calls.unexpected++;throw Error("Unexpected startup action "+action);
    },
-   handover36:async action=>{if(action==="snapshot"){q.calls.handoverRead=(q.calls.handoverRead||0)+1;return{stage:"delivery",items:[]}}q.calls.unexpected++;throw Error("Handover writes forbidden in startup QA")},
+   handover36:async action=>{if(action==="briefing")return{items:[],createdIds:[],createdCount:0,closedNow:0,delivery:null};if(action==="snapshot"){q.calls.handoverRead=(q.calls.handoverRead||0)+1;return{stage:"delivery",items:[]}}q.calls.unexpected++;throw Error("Handover writes forbidden in startup QA")},
    recordAction96:async()=>{q.calls.unexpected++;throw Error("Record writes forbidden in startup QA")},
    write32:async()=>{q.calls.unexpected++;throw Error("Generic writes forbidden in startup QA")}
   };
@@ -74,7 +74,7 @@ const bridgeAudit=[];
 const rows=f=>f.gate.locator(".mop108-record");
 const declaration=f=>f.gate.locator("#mop108-declaration");
 const submit=f=>f.gate.locator(".mop108-submit");
-const refresh=f=>f.gate.locator(".mop108-refresh");
+const refresh=f=>f.gate.getByRole("button",{name:"Atualizar conferência",exact:true});
 async function ready(f){
  const boxes=rows(f).locator('input[type="checkbox"]');
  for(let i=0;i<await boxes.count();i++)await boxes.nth(i).check();

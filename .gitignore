@@ -11,6 +11,7 @@
 !/UI-DROPDOWN-STANDARD.md
 !/package.json
 !/package-lock.json
+!/electron-builder-release.json
 !/electron-builder-preview.cjs
 !/electron-builder-ui-next109-8.json
 !/electron-builder-ui-next109-9.json

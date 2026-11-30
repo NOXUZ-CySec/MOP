@@ -1,3 +1,13 @@
+# Construção da release v3.0.0
+
+Base: Preview 110.15, commit `ee0a64e1daba051e9cae6fc7657af7a3a36f95f4`.
+
+Execute `npm.cmd ci --no-audit --no-fund` e `npm.cmd --prefix ui-next ci --no-audit --no-fund`, depois `npm.cmd run config:preview`, `npm.cmd run check:release-config`, `npm.cmd run test:foundation` e `npm.cmd run dist:release`.
+
+Saída: `dist-release-3.0.0`, com instalador, portátil, blockmap e `latest.yml`. O build não publica automaticamente. A identidade da instalação, caminho dos dados e configuração da central permanecem os da Preview 110.15. A release 3.0.0 usa o canal estável; a configuração canônica também continua aceitando versões preview.
+
+## Referência do processo de homologação
+
 # Construção do MOP Preview
 
 Este guia descreve a linha de homologação do MOP. A versão da aplicação e o ponto de entrada ficam em `package.json`: atualmente `2.3.0-preview.110.1` e `desktop/main-next43.cjs`.

@@ -1,5 +1,15 @@
 [
   {
+    "version": "3.0.0",
+    "date": "2026-11-29",
+    "title": "MOP 3.0.0",
+    "changes": [
+      "Release estável baseada na Preview 110.15, incluindo a Central de Notificações com transições e suporte a movimento reduzido.",
+      "Reúne as melhorias de registros, ocorrências, passagem de turno, checklists, escala, relatórios e gerenciamento de usuários desta linha.",
+      "Atualizações da versão 3.0 passam a consultar o canal estável; a identidade da instalação e o caminho dos dados são preservados."
+    ]
+  },
+  {
     "version": "2.3.0-preview.110.15",
     "date": "2026-11-26",
     "title": "MOP Preview 110.15 - Animações na Central de Notificações",

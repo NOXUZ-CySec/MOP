@@ -41,7 +41,7 @@ try {
   run("Exporting canonical preview configuration", path.join(__dirname, "export-preview-config.cjs"), []);
   run("Checking TypeScript", bin(ui, "typescript", "tsc"), ["--noEmit"], ui);
   run("Building the application UI", bin(ui, "vite", "vite"), ["build"], ui);
-  run("Packaging Windows preview (publish: never)", bin(root, "electron-builder", "electron-builder"), ["--config", "electron-builder-preview.cjs", "--win", ...targets, "--x64", "--publish", "never"]);
+  run("Packaging Windows release (publish: never)", bin(root, "electron-builder", "electron-builder"), ["--config", "electron-builder-preview.cjs", "--win", ...targets, "--x64", "--publish", "never"]);
   const config = require(path.join(root, "electron-builder-preview.cjs"));
   const output = path.join(root, config.directories.output);
   if (targets.includes("nsis")) {
@@ -51,7 +51,7 @@ try {
     else if (fs.existsSync(preview)) fs.copyFileSync(preview, latest);
     else throw new Error("Installer build did not produce updater metadata.");
   }
-  console.log("[MOP] Local preview artifacts: " + output);
+  console.log("[MOP] Local release artifacts: " + output);
   console.log("[MOP] Publication and operational validation are separate steps.");
 } catch (error) {
   console.error("[MOP] " + error.message);

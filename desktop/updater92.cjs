@@ -13,8 +13,9 @@ function createUpdater92({updater,isPackaged,getVersion,notify=()=>{},setDelay=s
     updater.setFeedURL({provider:'github',owner:'NOXUZ-CySec',repo:'MOP'});
     updater.autoDownload=true;
     updater.autoInstallOnAppQuit=false;
-    updater.allowPrerelease=true;
-    updater.channel='preview'; // Preview prereleases only; never switch to stable channel.
+    const isPreview=getVersion().includes('-preview.');
+    updater.allowPrerelease=isPreview;
+    updater.channel=isPreview?'preview':'latest'; // Stable installations receive only stable releases.
     updater.allowDowngrade=false; // Setting channel re-enables downgrades in electron-updater.
     updater.on('checking-for-update',()=>{if(!installing&&current.state!=='ready')emit({state:'checking',message:'Verificando atualizações…'})});
     updater.on('update-available',info=>{if(!installing&&current.state!=='ready')emit({state:'available',version:info.version,message:'Nova versão '+info.version+' encontrada. Download iniciado.'})});

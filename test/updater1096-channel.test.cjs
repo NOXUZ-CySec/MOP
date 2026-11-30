@@ -53,3 +53,13 @@ test('preview configuration keeps downgrades disabled with the real AppUpdater c
   assert.equal(updater.allowDowngrade, false);
   assert.deepEqual(networkCalls, []);
 });
+
+test('stable release stays on latest and rejects future previews and downgrades', () => {
+ const channel=Object.getOwnPropertyDescriptor(AppUpdater.prototype,'channel');
+ const updater=new EventEmitter();Object.defineProperty(updater,'channel',channel);updater._channel=null;
+ updater.setFeedURL=()=>{};
+ const timer=()=>({unref(){}});
+ const controller=createUpdater92({updater,isPackaged:true,getVersion:()=> '3.0.0',setDelay:timer,setRepeating:timer});
+ controller.configure();
+ assert.equal(updater.channel,'latest');assert.equal(updater.allowPrerelease,false);assert.equal(updater.allowDowngrade,false);
+});

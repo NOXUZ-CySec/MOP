@@ -50,6 +50,7 @@ async function fixture(options={}){
    startup108:async()=>({shiftId:q.snapshot.shiftId,shiftLabel:"Turno QA",deliveryId:null,outgoing:null,deliverySummary:"",selfDelivery:false,canBootstrap:true,token:"synthetic",items:[],createdCount:0,criticalCount:0,openCount:0,availableRecords:q.snapshot.items.length,centralVerified:true,syncStatus:"connected",accepted:true,acceptedAt:"2026-11-25T12:00:00.000Z"}),
    auth:async(action,input)=>{if(action==="login"){q.user=input.login;q.snapshot=structuredClone(q.seed);q.snapshot.outgoing="Operador "+q.user;return account();}return{authenticated:false};},
    handover36:async(action,input={})=>{
+    if(action==="briefing")return{items:[],createdIds:[],createdCount:0,closedNow:0,delivery:null};
     if(action==="snapshot"){q.calls.snapshot++;if(q.failSnapshot)throw Error("Falha simulada ao atualizar a passagem.");const snapshot=structuredClone(q.snapshot);return q.holdSnapshots?new Promise(resolve=>q.pendingSnapshots.push({resolve,snapshot,done:false})):snapshot;}
     if(!["deliver","receive","assignPending"].includes(action)){q.calls.unexpected++;throw Error("Unexpected handover action: "+action);}
     q.calls[action]++;q.inputs.push({action,input:structuredClone(input)});

@@ -20,7 +20,7 @@ assert.equal(config.nsis.deleteAppDataOnUninstall, false);
 assert.equal(config.extraMetadata.version, pkg.version);
 assert.equal(config.extraMetadata.main, pkg.main);
 const preview = pkg.version.split("-preview.")[1];
-const filename = "electron-builder-ui-next" + preview.replaceAll(".", "-") + ".json";
+const filename = preview ? "electron-builder-ui-next" + preview.replaceAll(".", "-") + ".json" : "electron-builder-release.json";
 const target = path.join(root, filename);
 const expected = JSON.stringify(config, null, 2) + "\n";
 if (args.includes("--check")) {

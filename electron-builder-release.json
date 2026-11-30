@@ -1,0 +1,55 @@
+{
+  "appId": "br.com.mop.preview94.homologacao",
+  "productName": "MOP Homologacao",
+  "directories": {
+    "output": "dist-release-3.0.0"
+  },
+  "files": [
+    "ui-next/dist/**/*",
+    "desktop/**/*",
+    "src/**/*.js",
+    "assets/**/*",
+    "package.json"
+  ],
+  "asar": true,
+  "win": {
+    "icon": "assets/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "artifactName": "MOP-Instalador-3.0.0.exe"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "shortcutName": "MOP Homologacao",
+    "deleteAppDataOnUninstall": false,
+    "installerLanguages": [
+      "pt_BR"
+    ],
+    "language": "1046"
+  },
+  "portable": {
+    "artifactName": "MOP-Portable-3.0.0.exe"
+  },
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "NOXUZ-CySec",
+      "repo": "MOP",
+      "releaseType": "release"
+    }
+  ],
+  "extraMetadata": {
+    "main": "desktop/main-next43.cjs",
+    "version": "3.0.0"
+  },
+  "compression": "normal"
+}

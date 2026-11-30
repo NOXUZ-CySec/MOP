@@ -4,7 +4,7 @@
 
 **Aplicativo para Windows que reúne registros, turnos, acompanhamento e continuidade operacional. Desenvolvido por NOXUZ.**
 
-Esta árvore contém o código da **Preview 110.1 de homologação**, com versão de pacote `2.3.0-preview.110.1`. O código e as prereleases desta linha usam o repositório [NOXUZ-CySec/MOP](https://github.com/NOXUZ-CySec/MOP). A construção local não publica uma release automaticamente.
+Esta árvore contém a **release v3.0.0**, baseada exatamente na Preview 110.15 (`ee0a64e1daba051e9cae6fc7657af7a3a36f95f4`). Código e releases ficam em [NOXUZ-CySec/MOP](https://github.com/NOXUZ-CySec/MOP). A construção local não publica automaticamente.
 
 ## O que o aplicativo oferece
 
@@ -44,9 +44,9 @@ Os resultados de validação do executável distribuído devem acompanhar as not
 
 ## Obter uma versão
 
-As prereleases de homologação ficam em [Releases do MOP](https://github.com/NOXUZ-CySec/MOP/releases). Use Windows x64 e siga as instruções da release selecionada.
+As releases e prereleases ficam em [Releases do MOP](https://github.com/NOXUZ-CySec/MOP/releases). Use Windows x64 e siga as instruções da release selecionada.
 
-O instalador mantém a identidade **MOP Homologacao**. O executável portátil tem distribuição manual. O atualizador da homologação consulta o canal `preview` deste repositório e não permite downgrade.
+O instalador mantém a identidade **MOP Homologacao**. O executável portátil tem distribuição manual. A v3.0.0 consulta o canal estável `latest` deste repositório e não permite downgrade. A identidade `MOP Homologacao` e o diretório de dados da linha 110.15 são mantidos para continuidade da instalação. Esta promoção não altera a central nem migra dados.
 
 O conjunto de publicação do instalador inclui o executável, seu arquivo `.blockmap` e os metadados de atualização correspondentes. Não misture arquivos de builds diferentes.
 
@@ -60,7 +60,7 @@ npm.cmd --prefix ui-next ci --no-audit --no-fund
 npm.cmd run check:release-config
 npm.cmd run check:types
 npm.cmd run test:foundation
-npm.cmd run dist:preview
+npm.cmd run dist:release
 ```
 
 O procedimento completo, os requisitos e os comandos alternativos estão em [BUILDING.md](BUILDING.md).
